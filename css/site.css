@@ -60,10 +60,9 @@ h1, h2, h3, .brand-word {
   flex: 0 0 auto;
 }
 .logo img {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  object-fit: cover;
+  width: auto;
+  height: 54px;
+  object-fit: contain;
 }
 .nav {
   display: flex;
@@ -201,6 +200,31 @@ h1, h2, h3, .brand-word {
   text-transform: uppercase;
 }
 
+.cafe-media {
+  display: grid;
+  gap: 1rem;
+  width: min(760px, 100%);
+  margin: 0 auto 1.6rem;
+}
+.cafe-frame {
+  overflow: hidden;
+  border-radius: 28px;
+  aspect-ratio: 1 / 1;
+  background: #f3e2d4;
+  min-width: 0;
+}
+.cafe-frame img,
+.cafe-frame video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.cafe-frame img { object-position: center 58%; }
+.cafe-frame video { object-position: 50% 68%; transform: scale(1.18); transform-origin: 50% 64%; }
+.flavor-cafe h3 { margin-bottom: 1rem; }
+.flavor-cafe img { object-position: center 42%; }
+
 .reels {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -227,6 +251,7 @@ h1, h2, h3, .brand-word {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+.split img.fachada { object-position: 32% 16%; }
 .band {
   margin: 0 6vw 5rem;
   padding: 2.2rem;
@@ -238,7 +263,13 @@ h1, h2, h3, .brand-word {
 }
 .band h2 { margin: 0; }
 .band p { margin: 0.45rem 0 0; max-width: 38rem; font-size: 1.12rem; }
-.band .btn.light { justify-self: start; }
+.band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  justify-self: start;
+}
 
 .store-panel {
   display: grid;
@@ -293,8 +324,8 @@ h1, h2, h3, .brand-word {
   font-weight: 800;
   font-size: 0.95rem;
 }
-.credit {
-  margin-top: 1.8rem;
+.site-footer .credit {
+  margin: 1.8rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 244, 234, 0.16);
   font-size: 0.92rem;
@@ -383,6 +414,7 @@ h1, h2, h3, .brand-word {
   .band { grid-template-columns: 1.4fr auto; align-items: center; }
   .flavor .photo { aspect-ratio: 1 / 1; }
   .steps { grid-template-columns: repeat(3, 1fr); }
+  .cafe-media { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1040px) {
   .flavors.lines-3 { grid-template-columns: repeat(3, 1fr); }
@@ -401,7 +433,7 @@ h1, h2, h3, .brand-word {
 @media (max-width: 720px) {
   :root { --header: 108px; }
   .site-header { padding: 0.55rem 4vw 0.65rem; gap: 0.35rem 0.8rem; }
-  .logo img { width: 48px; height: 48px; border-radius: 12px; }
+  .logo img { width: auto; height: 40px; }
   .nav {
     margin-left: 0;
     width: 100%;
@@ -418,4 +450,5 @@ h1, h2, h3, .brand-word {
   .band, .note { margin-left: 5vw; margin-right: 5vw; }
   .reels { gap: 0.55rem; }
   .reels video { border-radius: 18px; }
+  .site-footer .credit { margin-top: 2.4rem; }
 }
