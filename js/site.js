@@ -31,3 +31,32 @@ if (videos.length && "IntersectionObserver" in window) {
   );
   videos.forEach((video) => videoObserver.observe(video));
 }
+
+const dock = document.querySelector(".wa-dock");
+if (dock) {
+  const toggle = dock.querySelector(".float-wa");
+  const pop = dock.querySelector(".wa-pop");
+  const field = dock.querySelector("textarea");
+
+  const setOpen = (open) => {
+    pop.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) field.focus();
+  };
+
+  toggle.addEventListener("click", () => setOpen(pop.hidden));
+  dock.addEventListener("click", (event) => event.stopPropagation());
+  document.addEventListener("click", () => {
+    if (!pop.hidden) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !pop.hidden) setOpen(false);
+  });
+
+  pop.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = field.value.trim() || field.placeholder;
+    const url = `https://wa.me/5551997115989?text=${encodeURIComponent(text)}`;
+    window.location.assign(url);
+  });
+}

@@ -382,18 +382,59 @@ h1, h2, h3, .brand-word {
 .note h2 { margin: 0.25rem 0 0.55rem; font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 18ch; }
 .note p { margin: 0; color: var(--muted); max-width: 40rem; font-size: 1.08rem; }
 
-.float-wa {
+.wa-dock {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
   z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+.wa-pop {
+  width: min(300px, calc(100vw - 2rem));
+  padding: 0.95rem;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(44, 20, 12, 0.2);
+}
+.wa-pop label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.wa-pop textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+}
+.wa-pop textarea::placeholder { color: #8a6a5c; }
+.wa-pop textarea:focus {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+.wa-pop .btn { width: 100%; margin-top: 0.7rem; }
+.float-wa {
   width: 58px;
   height: 58px;
+  border: 0;
+  padding: 0;
   border-radius: 50%;
   background: #25d366;
   color: white;
   display: grid;
   place-items: center;
+  cursor: pointer;
   box-shadow: 0 10px 24px rgba(20, 80, 30, 0.28);
 }
 .float-wa svg { display: block; }
